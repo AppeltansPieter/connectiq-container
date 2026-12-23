@@ -1,0 +1,22 @@
+services:
+  garmin:
+    image: connectiq-container:${SDK_VERSION:-latest}
+    build:
+      context: .
+      args:
+        SDK_VERSION: ${SDK_VERSION:-9.2.0}
+      secrets:
+        - garmin_username
+        - garmin_password
+    working_dir: /work
+    volumes:
+      - .:/work
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+secrets:
+  garmin_username:
+    environment: GARMIN_USERNAME
+  garmin_password:
+    environment: GARMIN_PASSWORD

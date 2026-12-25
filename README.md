@@ -35,7 +35,7 @@ docker run --rm \
     connectiq-container \
     barrelbuild -f monkey.jungle -o "bin/<YOUR_BARREL>.barrel"
 ```
--Build documentation:
+#### Build documentation:
 ```bash
 docker run --rm \
      -v "<PATH_TO_BARREL>:/work" \

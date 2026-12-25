@@ -3,10 +3,15 @@ name: Publish Docker Image to GHCR
 on:
   workflow_dispatch:
     inputs:
-        sdk_version:
-            description: "ConnectIQ SDK version to include in the container"
-            required: true
-            type: string
+      latest:
+        description: 'Tag this image as latest'
+        required: false
+        type: boolean
+        default: false
+      sdk_version:
+        description: "ConnectIQ SDK version to include in the container"
+        required: true
+        type: string
 
 env:
   REGISTRY: ghcr.io
@@ -39,6 +44,7 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=raw,value=${{ inputs.sdk_version }},enable=${{ inputs.sdk_version != '' }}
+            type=raw,value=latest,enable=${{ inputs.latest }}
 
       - name: Build and push
         uses: docker/build-push-action@v7
